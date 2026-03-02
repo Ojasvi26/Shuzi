@@ -12,4 +12,10 @@ struct Option: Identifiable, Equatable{
     let number: Int
     let chinese: String
     let pinyin: String
+    
+    static var one: Option = .init(
+        number: 1,
+        chinese: "--",
+        pinyin: "yi"
+    )
 }
