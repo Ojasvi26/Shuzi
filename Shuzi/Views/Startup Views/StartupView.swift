@@ -55,15 +55,15 @@ struct StartupView: View {
                    GameView(path: $path)
                 }
             }
-//            .task {
-//                await vm.fetchQutoes()
-//                
-//                if let proverbModel = vm.proverbModel{
-//                    SpeechManager.shared.speakChinese(proverbModel.proverb)
-//                    SpeechManager.shared.speakEnglish(proverbModel.translation)
-//                }
-//                
-//            }
+            .task {
+                await vm.fetchQutoes()
+                
+                if let proverbModel = vm.proverbModel{
+                   // SpeechManager.shared.speakChinese(proverbModel.proverb)
+                    //SpeechManager.shared.speakEnglish(proverbModel.translation)
+                }
+                
+            }
         }
     }
 }

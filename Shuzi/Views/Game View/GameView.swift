@@ -16,14 +16,50 @@ struct GameView: View {
     
     var body: some View {
         VStack{
-            Text("Progress Bar")
+            
+            ProgressBar(
+                currentQuestion: vm.currentQuestion,
+                totalQuestions: vm.totalQuestions,
+                score: vm.score
+            )
+            .padding()
+
+            Spacer()
+            
+            NumberDisplay(
+                number: vm.currentOption,
+                showPinyin: showPinyin
+            ) {
+                vm.playAudio(vm.currentOption.chinese)
+            } onTogglePinyin: {
+                showPinyin.toggle()
+            }
+            .padding()
             
             Spacer()
-            Text("Number Display")
             
-            Spacer()
-            
-            Text("Quiz Grid")
+            QuizGrid(
+                options: vm.options,
+                onAnswerSelect: vm.selectOption
+            )
+            .padding()
+            .onChange(of: vm.currentOption, { oldValue, newValue in
+                vm.playAudio(newValue.chinese)
+            })
+            .onAppear(){
+                vm.playAudio(vm.currentOption.chinese)
+            }
+            .sheet(isPresented: $vm.isGameOver) {
+                GameOverScreen(
+                    score: vm.score,
+                    totalQuestions: vm.totalQuestions) {
+                        vm.resetGame()
+                    } onGoHome: {
+                        vm.resetGame()
+                        path = []
+                    }
+
+            }
             
         }
     }

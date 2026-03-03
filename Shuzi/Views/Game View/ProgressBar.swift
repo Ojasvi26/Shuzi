@@ -12,6 +12,7 @@ struct ProgressBar: View {
     let currentQuestion: Int
     let totalQuestions: Int
     let score: Int
+    let thickness = 10.0
     
     var progress: CGFloat {
         totalQuestions > 0 ? CGFloat(currentQuestion) / CGFloat(totalQuestions) : 0
@@ -24,15 +25,60 @@ struct ProgressBar: View {
     
     var body: some View {
         VStack {
-            Text("Question \(currentQuestion) out of \(totalQuestions) - \(score) correct")
+            ProgressHeader(
+                currentQuestion: currentQuestion,
+                totalQuestions: totalQuestions,
+                score: score
+                
+            )
             
             ZStack {
-                ProgressView(value: progress)
-                ProgressView(value: scoreProgress)
-                    .tint(.red)
+                ProgressView(value: isAnimated ? progress : 0)
+                    .progressViewStyle(
+                        CustomProgressViewStyle(colors: [.mint, .teal], thickness: thickness)
+                    )
+                ProgressView(value: isAnimated ? scoreProgress : 0)
+                    .progressViewStyle(
+                        CustomProgressViewStyle(colors: [.yellow.opacity(0.6), .orange.opacity(0.6)], thickness: thickness)
+                    )
             }
         }
+        
+        .padding()
+        .background(
+            .white.opacity(0.85)
+        )
+        .clipShape(.rect(cornerRadius: 25))
+        .shadow(radius: 6)
+        .onAppear(){
+            isAnimated = true
+        }
     }
+}
+
+struct CustomProgressViewStyle: ProgressViewStyle {
+    var colors: [Color]
+    var thickness: CGFloat = 10.0
+    
+    func makeBody(configuration: Configuration) -> some View {
+        ZStack(alignment: .leading){
+            Capsule()
+                .fill(
+                    LinearGradient(
+                        colors: colors,
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    ) )
+                .scaleEffect(x: configuration.fractionCompleted ?? 0, anchor: .leading)
+                .animation(.easeInOut, value: configuration.fractionCompleted)
+        }
+        .frame(height: thickness)
+        .clipShape(Capsule())
+
+    }
+    
+    
+    
 }
 
 #Preview {

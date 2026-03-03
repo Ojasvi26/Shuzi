@@ -31,10 +31,10 @@ class GameViewModel{
                 wrong.append(randomOption)
             }
         }
-        // option = (wrong + [correct]).shuffle()
-        options.append(correct)
-        options = (wrong)
-        options = options.shuffled()
+        options = (wrong + [correct]).shuffled()
+//        options.append(correct)
+//        options = (wrong)
+//        options = options.shuffled()
     }
     
     func nextQuestion(){
